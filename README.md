@@ -5,21 +5,20 @@ A perfectly scaffolded chess teaching program with 50 lessons, from absolute beg
 ## 🏗️ Project Structure
 
 ```
-chess-scholar/                # Lesson content & curriculum
-├── lessons/                  # 50 lesson markdown files
+chess-scholar/                # Lesson content & curriculum (source of truth)
+├── lessons/                  # 100 lesson markdown files (50 Foundations + 50 Opening Encyclopedia)
 ├── docs/
 │   ├── CURRICULUM-FRAMEWORK.md   # Pedagogy, tiers, assessment philosophy
 │   └── LESSON-TEMPLATE.md      # Template for lesson authors
-├── research/                 # Chess concept reference docs
-└── tests/                    # Puzzle validation suites
 
-chess-scholar-web/            # Next.js Vercel site
+chess-scholar-web/            # Next.js Vercel site (mirrors lessons/ in content/lessons/)
 ├── src/
 │   ├── app/                  # Next.js App Router pages
-│   ├── components/           # React components
+│   ├── components/           # React components (incl. interactive chessboards)
 │   ├── data/
-│   │   └── lessons.json      # 50 lesson metadata
-│   └── lib/                  # Data client, chess engine wrapper
+│   │   └── lessons.json      # 100 lesson metadata records
+│   └── lib/                  # Data client, content pipeline, chess engine wrapper
+├── content/lessons/          # Full lesson plans served on the site
 ├── package.json
 ├── next.config.js
 └── tailwind.config.js
