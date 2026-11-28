@@ -1,8 +1,8 @@
 # Project State: Chess Scholar (curriculum + web site)
 
-> **Last updated:** 2026-11-27
-> **Current phase:** polish (content-error repair + visual-learner boards)
-> **Overall health:** yellow (PGN repair campaign in flight, ~3/44 done)
+> **Last updated:** 2026-11-27 (late)
+> **Current phase:** maintenance
+> **Overall health:** green
 
 ---
 
@@ -28,9 +28,9 @@
 
 ### In Progress
 
-- [ ] **PGN campaign: 15 of 44 fixed.** Done+verified: 52,54,55,56,57,58,60,61,62,63,64,65,66,67,68. Wave 3 flags resolved by GLM-5.3-flash directly: lesson-67 tail composed (Qxd6 Rxd6 O-O Rxe6 Ba6 Bd4 — note c4-pawn is PINNED by the a6-bishop, so c5 was illegal; header 1-0 kept, White is +B-for-N), lesson-68 tail = verified mate finish 45.b5+ Kxb5 46.a6 Qf5# and header flipped to 0-1 (position reality), Analysis sentence updated. lesson-66 verified clean. Wave 4 RUNNING (69–74) with new exact-localizer tool `__bisect_pgn.mjs` (loadPgn-prefix binary search — the old sloppy bisect FEN can diverge from loadPgn's trajectory). Remaining after wave 4: 75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,99 (23 files).
+- [x] **PGN campaign COMPLETE: 50/50 fences replay legally.** Fixed: 52–68 subagent waves + GLM-5.3-flash direct repairs; 69–99 via localizer-guided composition (ambiguities disambiguated, broken tails rebuilt legal, famous quotes truncated at verified points with historical results preserved: e.g. Spassky–Fischer g6 excerpt through 30.Rxf7). Final audit: exact-match 50/50, 0 mate-header mismatches. lesson-68 result corrected to 0-1 (Nakamura mates); lesson-97 to 0-1; lesson-99/71/72/74 normalized to standard PGN numbering.
 
-- [ ] After PGNs all pass: re-sync `~/projects/chess-scholar-web/content/lessons/` from `lessons/` (100 files), re-run pipeline harness, `npm run build`, verify out/ samples, commit both repos, push, `vercel --prod`, live-verify a few lesson pages.
+- [x] After PGNs all pass: re-synced `~/projects/chess-scholar-web/content/lessons/` (100 files), `npm run build` 105/105, out/ samples verified, both repos committed+pushed (curriculum d9dab16, web e4570b3), `vercel --prod` deployed (chess-scholar-b2umnnhl7), live-verified lesson pages (68 mate, 99 excerpt, 71 Nbd6, 73 endgame, boards rendering).
 
 ### Not Started
 
