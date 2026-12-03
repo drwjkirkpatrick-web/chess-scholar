@@ -6,7 +6,7 @@ After edits: sync `content/lessons/` mirror in chess-scholar-web, rebuild, deplo
 
 ## Phase A — remaining lesson content fixes (from the 2026-11/12 review)
 
-- [ ] **lesson-16 (deflection)**: remove authoring dribble (3 + 1 hits: "Wait", "Actually"); verify any replacement positions with chess.js.
+- [x] **lesson-16 (deflection)** (2026-12-02): broken Nd6 example replaced with verified `1.Nxc7! Rxc7 2.Rxa5` skeleton; illegal `Qh8+ Rxh8` example replaced with verified `1.Qxe5+! Rxe5 2.Rxa8+` skeleton (d7-Knight guard, both king moves covered); Position-3 self-argument blob (~19 lines) replaced with verified `1.Nxf7+!` skeleton; Diagram 4 double-version collapsed into one clean no-deflection case; FEN line added under every new fence; grids now match their FENs (6/6 boards render correctly in the web audit — 51 clean).
 - [ ] **lesson-17 (decoys)**: remove authoring dribble (2 + 2 hits); verify replacement positions.
 - [ ] **lesson-20 (mate-in-2)**: heaviest backlog — 4 + 8 dribble hits; likely failed/abandoned mate lines. Rebuild exercises against chess.js line-by-line (every solution move must be legal and forced). Largest single lesson left.
 - [ ] **lessons 31/32/33**: piece lists containing "O-O" make kingless/ambiguous boards. Rewrite fences as explicit White + Black piece lists (with both kings).
