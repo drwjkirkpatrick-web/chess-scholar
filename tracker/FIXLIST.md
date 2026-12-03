@@ -48,3 +48,11 @@ After edits: sync `content/lessons/` mirror in chess-scholar-web, rebuild, deplo
 
 - Chess LLM test result (2026-12-02): `MAIN-Lab/smollm2-135m-chess` Q8_0 (135M) solved **7/7** lesson mate-in-1s (one alternate mate), 8/8 legal, handled the no-mate trap correctly. IN-DISTRIBUTION result (textbook patterns); expect ~44% on hard general puzzles per the model card. Usable as a beginner "Chess Buddy", not for verification.
 - GGUFs: `~/models/smollm2-135m-chess-{F16,Q8_0}.gguf` (converted from HF safetensors with build-2570 `convert_hf_to_gguf.py`).
+
+## Phase D — full corpus re-review (pieces vs descriptions) — step 30, 2026-12-02
+
+- [x] **Complete piece/description review** (done): built a permanent review tool, `chess-scholar-web/scripts/review-pieces.mjs`, comparing every rendered board against the pieces its text describes — 100 lessons, 467 position boards, 104 piece-fences, 29 FEN lines. Result after repairs: **ALL CLEAN** — no board carries an undescribed piece; every piece-claim renders. Informational remainder: 87 intentional kingless teaching diagrams (single-piece anatomy lessons) which the parser builds from the prose by design.
+  - Fixed by restructure — fences moved to the verified single-line dialect with listings complete (07 castling description now matches its K+2R demo; 24-28, 44, 79/80/98, 47, 62, 49 fences unwrapped from continuation/`Pawns:`-line dialects that the renderer dropped; 29's two-phase fence split with the BAD/GOOD bishop commentary moved to prose; 30's Evaluation/Plan moved out).
+  - Real conflicts resolved — lessons 42/44 fences claimed BOTH a pawn and a Bishop on b7 (and 30 claimed Be7+pawn-e7, Bg2+pawn-g2, Bg7+pawn-g7); the Bishops stay per each lesson's own commentary, the colliding pawns removed. Machine-checked the corrected structures are legal FEN-renderable.
+  - 30/43/46/49 now carry machine-derived FEN lines (the proven prose-FEN board pattern) so each described position renders its own board; 43's Tal–Botvinnik 1960 game-6 position after 16.Nxh7 verified legal.
+  - Feature note: the post-sweep reset button (step 29) sits under every board for easy replays.
